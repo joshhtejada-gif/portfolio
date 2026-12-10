@@ -1,0 +1,85 @@
+{
+  "_how": "Site-wide settings. Any empty field shows a marked placeholder on the site.",
+  "name": "Joshh Tejada",
+  "tagline": "cinematographer / filmmaker — nj/nyc",
+  "handle": "@lanesw1tch1n",
+  "about": {
+    "_how": "text: typed into about_me.txt exactly as written (line breaks kept). photos: paths to 2-3 photos of you shooting (4:3 works best), e.g. assets/about/me-1.jpg; until then placeholders show.",
+    "text": "hi, i'm joshh.\n\naspiring cinematographer + filmmaker based out of nj/nyc.\ni picked up a camera about a year ago and haven't put it down.\n\ni'm a d1 runner, 5 years deep. so endurance is kind of my whole thing.\nthe goal: make cool ads + films about endurance sports.\n\nmostly personal projects, work for people, and some brands.\ni want to help bring people's ideas to life.\n\nstill early. growing every day.",
+    "stickies": [
+      "d1 runner 🏃",
+      "shot all of this in 2026",
+      "nj ↔ nyc",
+      "1 year in"
+    ],
+    "gear": "sony a6700 · sigma 18-50mm · sony 55-210mm · vintage minolta 35-85mm",
+    "photos": []
+  },
+  "selectedWorks": {
+    "title": "The Rack",
+    "subline": "Five projects that define what I do."
+  },
+  "bsides": {
+    "title": "B-Sides",
+    "subline": "Short clips, behind-the-scenes, reels and everything in between."
+  },
+  "quotes": [
+    {
+      "text": "do first, perfect later",
+      "style": "condensed"
+    },
+    {
+      "text": "after all, there is no finish line",
+      "style": "serif"
+    },
+    {
+      "text": "finish on empty",
+      "style": "serif"
+    },
+    {
+      "text": "if you never hit the wall, you'll never find out what's on the other side",
+      "style": "condensed"
+    },
+    {
+      "text": "destiny can be changed only in the present",
+      "style": "serif",
+      "credit": "daaji"
+    },
+    {
+      "text": "endurance is art",
+      "style": "helvetica"
+    }
+  ],
+  "vault": {
+    "_how": "The vault's collage clusters, in order. Each video's \"cluster\" in videos.json picks one.",
+    "clusters": [
+      "personal projects",
+      "work for people",
+      "brand work",
+      "tests"
+    ]
+  },
+  "idea": {
+    "bubble": "I have an idea!",
+    "notebookTitle": "Got an idea? Write it down."
+  },
+  "contact": {
+    "heading": "System Warning",
+    "warning": "are you sure you want to leave without saying hi?",
+    "email": "joshhtejada@gmail.com",
+    "booking": "open to brand work, endurance sports, and bringing your ideas to life"
+  },
+  "socials": {
+    "instagram": "https://www.instagram.com/lanesw1tch1n/",
+    "instagramHandle": "@lanesw1tch1n",
+    "tiktok": "https://www.tiktok.com/@joshhtejada",
+    "tiktokHandle": "@joshhtejada",
+    "youtube": "",
+    "other": ""
+  },
+  "form": {
+    "provider": "web3forms",
+    "accessKeyOrEndpoint": "",
+    "_note": "Web3Forms: get a free access key at web3forms.com with the email ideas should go to. Formspree: set provider to formspree and paste your form endpoint. Leave empty until you have it; the notebook then says it is in preview mode."
+  }
+}

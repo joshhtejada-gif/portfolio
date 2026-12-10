@@ -1,0 +1,4 @@
+{
+  "_how": "Your TikToks for the vault wall (newest first). Each: { \"id\", \"title\", \"src\": \"media/tiktok/<id>.mp4\", \"poster\", \"runtime\", \"aspect\": \"9:16\", \"url\": the TikTok link }. While this list is empty, the vault shows the preview loops of your videos instead.",
+  "videos": []
+}

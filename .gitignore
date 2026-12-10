@@ -1,0 +1,16 @@
+# your original camera files (12 GB): the site plays the web copies in media/video/
+media/raw/
+# compiled helper tools (rebuilt from the .swift files when needed)
+scripts/.bin/
+# reference images from other sites: for feel only, not ours to publish
+reference/
+# planning notes: kept on this Mac, not on the public site
+BRIEF.md
+CLAUDE.md
+START-HERE.md
+TODO-FOR-ME.md
+about-me.md
+prototype/
+# temp files
+.DS_Store
+*.sb-*

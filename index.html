@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Joshh Tejada · cinematographer / filmmaker</title>
+<meta name="description" content="Joshh Tejada: cinematographer and filmmaker based in NJ/NYC. Endurance sports, brand work and personal films.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Joshh Tejada · cinematographer / filmmaker">
+<meta property="og:description" content="Cinematographer and filmmaker based in NJ/NYC.">
+<meta property="og:url" content="https://joshhtejada-gif.github.io/portfolio/">
+<meta property="og:image" content="https://joshhtejada-gif.github.io/portfolio/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f95ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Courier+Prime:wght@400;700&family=Inter:wght@200;300;400;500;600&family=Nunito:wght@700;800;900&family=VT323&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/player.css">
+<link rel="preload" as="image" href="assets/character/character.webp" type="image/webp">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+    "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js",
+    "gsap/": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/",
+    "hls.js": "https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.mjs"
+  }
+}
+</script>
+<script type="module" src="src/js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<!-- The 3D scene: back canvas (behind the page), front canvas (files that overlap the page) -->
+<canvas class="gl gl--back" aria-hidden="true"></canvas>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <!-- photocopy/film grain for the name on the computer: speckled ink dropout, re-seeded every frame -->
+  <filter id="xerox" x="-2%" y="-10%" width="104%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="2" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -12 8.6" result="speck"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".012 .9" numOctaves="1" seed="5" result="streak"/>
+    <feColorMatrix in="streak" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 5.6" result="scratch"/>
+    <feComposite in="speck" in2="scratch" operator="in" result="mask"/>
+    <feComposite in="SourceGraphic" in2="mask" operator="in"/>
+  </filter>
+  <filter id="guy-boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="1" seed="1"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+</svg>
+
+<!-- Template layer: the thin header line on every page -->
+<header class="tpl-head" aria-label="Page">
+  <span class="tpl-head__left"><a class="tpl-head__back" href="#" data-back hidden>◂ desktop</a><span class="tpl-head__slash" data-back-slash hidden>/</span><span data-head-left>joshh tejada</span></span>
+  <span class="tpl-head__line" aria-hidden="true"></span>
+  <span class="tpl-head__right"><button class="tpl-head__music" type="button" data-music aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-music-label>music off</span></button><span data-head-right>page 00</span></span>
+</header>
+
+<main id="main" class="pages">
+  <!-- HOME: the folder card, the CDs and the floating files, all on one screen -->
+  <section class="page page--home" data-page="home" aria-labelledby="home-name">
+    <!-- the home computer: a beige CRT floating over the hill; its screen is the title card and the menu -->
+    <div class="pc" data-pc>
+      <div class="pc__tilt">
+        <div class="pc__monitor">
+          <div class="pc__bezel">
+            <div class="pc__screen">
+              <div class="pc__glow" aria-hidden="true"></div>
+              <nav class="pc__menu" aria-label="Pages">
+                <a href="#lookbook" data-go="lookbook">[ lookbook ]</a>
+                <a href="#vault" data-go="vault">[ vault ]</a>
+                <a href="#about" data-go="about">[ about ]</a>
+                <a href="#contact" data-go="contact">[ contact ]</a>
+              </nav>
+              <div class="pc__title">
+                <div class="runners runners--pc" data-runners="pc" aria-hidden="true"></div>
+                <h1 class="pc__name" id="home-name"><span class="pc__word" data-bind="name" data-fit>Joshh Tejada</span><img class="pc__cursor" data-cursor-img alt="" width="24" height="38"></h1>
+                <p class="pc__sub"><span data-role></span><span data-place></span></p>
+              </div>
+              <p class="pc__corner pc__corner--l" data-bind="handle"></p>
+              <p class="pc__corner pc__corner--r" aria-hidden="true"><i class="pc__rec"></i>2026</p>
+              <i class="pc__scan" aria-hidden="true"></i><i class="pc__glass" aria-hidden="true"></i>
+            </div>
+          </div>
+          <div class="pc__chin" aria-hidden="true"><span class="pc__badge">jt · 2026</span><span class="pc__knobs"><i></i><i></i></span><span class="pc__led"></span></div>
+        </div>
+        <div class="pc__case" aria-hidden="true"><span class="pc__slot"></span><span class="pc__slot pc__slot--sm"></span><span class="pc__vents"></span><span class="pc__power"></span></div>
+      </div>
+      <span class="pc__shadow" aria-hidden="true"></span>
+    </div>
+    <div class="cds" data-cds role="group" aria-roledescription="carousel" aria-label="My videos on CDs. Left and right arrow keys move between them, Enter plays one."></div>
+    <p class="q q--condensed q--home-1" data-quote="0" data-fx="slam"></p>
+    <p class="q q--helvetica q--home-2" data-quote="5" data-fx="stamp"></p>
+  </section>
+
+  <!-- LOOKBOOK: every video + still floating in 3D with depth of field (lookbook.js) -->
+  <section class="page page--lookbook" data-page="lookbook" aria-labelledby="lookbook-title" hidden>
+    <h2 class="vh" id="lookbook-title">Lookbook</h2>
+    <p class="q q--serif q--lookbook" data-quote="2" data-fx="grain"></p>
+    <div class="lookbook3d" data-lookbook tabindex="0" aria-label="Lookbook. Scroll, drag or use the arrow keys to move through it; Tab to a frame and press Enter to play it."></div>
+    <p class="lb-hint" aria-hidden="true">[ scroll to drift ]</p>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="page page--about" data-page="about" aria-labelledby="about-title" hidden>
+    <div class="page__bg" data-bg aria-hidden="true"></div>
+    <div class="win win--notepad about__pad" data-win="about">
+      <div class="win__bar"><img class="win__ico" data-ico="notepad" alt=""><h2 class="win__title" id="about-title">about_me.txt - Notepad</h2><div class="win__ctrls"><button type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 8 7"><rect x="1" y="5" width="6" height="2"/></svg></button><button type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 9 9"><path fill-rule="evenodd" d="M0 0h9v9H0zM1 2v6h7V2z"/></svg></button><button type="button" data-home aria-label="Close and go back to the desktop"><svg viewBox="0 0 8 7"><path d="M0 0h2l2 2 2-2h2L5 3.5 8 7H6L4 5 2 7H0l3-3.5z"/></svg></button></div></div>
+      <div class="win__menu" aria-hidden="true"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>S</u>earch</span><span><u>H</u>elp</span></div>
+      <div class="win__body np sunken"><pre class="np__text" data-about-type aria-hidden="true"></pre><div class="vh" data-about-full></div></div>
+    </div>
+    <div class="collage collage--about" data-about-photos></div>
+    <div class="stickies" data-stickies></div>
+    <p class="tbox about__gear" data-about-gear></p>
+    <p class="q q--serif q--about" data-quote="4" data-fx="type"></p>
+  </section>
+
+  <!-- VAULT: the padlock clicks open, then a scrolling wall of clips that play by themselves (vault.js) -->
+  <section class="page page--vault" data-page="vault" aria-labelledby="vault-title" hidden>
+    <h2 class="vh" id="vault-title">Vault</h2>
+    <div class="vault" data-vault tabindex="0" aria-label="Vault: clips that play by themselves. Scroll for more; Enter on one plays it with sound."></div>
+    <div class="vlock" data-vault-lock hidden aria-hidden="true"></div>
+    <p class="q q--condensed q--vault" data-quote="3" data-fx="words"></p>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="page page--contact" data-page="contact" aria-labelledby="contact-title" hidden>
+    <div class="page__bg" data-bg aria-hidden="true"></div>
+    <div class="win win--warn" data-win="contact" role="alertdialog" aria-labelledby="contact-title" aria-describedby="contact-text">
+      <div class="win__bar"><h2 class="win__title" id="contact-title" data-bind="contact.heading">System Warning</h2><div class="win__ctrls"><button type="button" data-home aria-label="Close and go back to the desktop"><svg viewBox="0 0 8 7"><path d="M0 0h2l2 2 2-2h2L5 3.5 8 7H6L4 5 2 7H0l3-3.5z"/></svg></button></div></div>
+      <div class="warn__body">
+        <span class="warn__icon" aria-hidden="true">!</span>
+        <p class="warn__text" id="contact-text" data-bind="contact.warning"></p>
+      </div>
+      <div class="warn__btns">
+        <a class="btn98" data-email-link href="mailto:">email me</a>
+        <button class="btn98 warn__cancel" type="button" data-cancel>cancel</button>
+      </div>
+    </div>
+    <p class="contact__line" data-bind="contact.booking"></p>
+    <p class="q q--serif q--contact" data-quote="1" data-fx="stamp"></p>
+  </section>
+</main>
+
+<!-- front canvas: the files that sit in front of the page -->
+<canvas class="gl gl--front" aria-hidden="true"></canvas>
+<div class="files" data-files></div>
+
+<!-- The character, standing on the grass -->
+<div class="guy" aria-hidden="true">
+  <span class="guy__shadow"></span>
+  <div class="guy__body">
+    <picture><source srcset="assets/character/character.webp" type="image/webp"><img src="assets/character/character.png" width="340" height="480" alt="" decoding="async"></picture>
+  </div>
+</div>
+
+<!-- The media player (4:3) -->
+<div class="mp win" id="player" role="dialog" aria-modal="true" aria-labelledby="mp-title" hidden>
+  <div class="win__bar"><img class="win__ico" data-ico="cd" alt=""><span class="win__title" id="mp-title">Media Player</span><div class="win__ctrls"><button type="button" data-mp-max aria-label="Maximize"><svg viewBox="0 0 9 9"><path fill-rule="evenodd" d="M0 0h9v9H0zM1 2v6h7V2z"/></svg></button><button type="button" data-mp-close aria-label="Close"><svg viewBox="0 0 8 7"><path d="M0 0h2l2 2 2-2h2L5 3.5 8 7H6L4 5 2 7H0l3-3.5z"/></svg></button></div></div>
+  <div class="win__menu" aria-hidden="true"><span><u>F</u>ile</span><span><u>V</u>iew</span><span><u>P</u>lay</span><span><u>T</u>ools</span><span><u>H</u>elp</span></div>
+  <div class="mp__main">
+    <div class="mp__screen" data-mp-screen>
+      <div class="mp__video" data-mp-video></div>
+      <div class="mp__load" data-mp-load hidden><span>Opening media…</span><i></i><i></i><i></i></div>
+      <span class="sample-tag mp__sample" data-mp-sample hidden>placeholder video</span>
+      <button class="btn98 mp__sound" type="button" data-mp-sound hidden>Sound on</button>
+    </div>
+    <aside class="mp__info">
+      <p class="mp__now">Now Playing</p>
+      <h3 class="mp__title" data-mp-title></h3>
+      <p class="mp__by" data-mp-by></p>
+      <dl class="mp__meta"><dt>Year</dt><dd data-mp-year></dd><dt>Role</dt><dd data-mp-role></dd><dt>Shot on</dt><dd data-mp-gear></dd></dl>
+      <p class="mp__desc" data-mp-desc></p>
+    </aside>
+  </div>
+  <div class="mp__seek"><div class="mp__track" data-mp-seek role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><span class="mp__fill"></span><span class="mp__thumb"></span></div></div>
+  <div class="mp__controls">
+    <button class="mp__btn mp__play" type="button" data-mp-play aria-label="Play"><svg viewBox="0 0 16 16"><path d="M5 3v10l8-5z"/></svg></button>
+    <button class="mp__btn" type="button" data-mp-stop aria-label="Stop"><svg viewBox="0 0 16 16"><path d="M4 4h8v8H4z"/></svg></button>
+    <span class="mp__pair">
+      <button class="mp__btn mp__btn--sm" type="button" data-mp-prev aria-label="Previous video"><svg viewBox="0 0 16 16"><path d="M3 3h2v10H3zM13 3v10L6 8z"/></svg></button>
+      <button class="mp__btn mp__btn--sm" type="button" data-mp-next aria-label="Next video"><svg viewBox="0 0 16 16"><path d="M11 3h2v10h-2zM3 3v10l7-5z"/></svg></button>
+    </span>
+    <span class="mp__lcd" data-mp-time>0:00 / 0:00</span>
+    <canvas class="mp__viz" data-mp-viz width="48" height="20" aria-hidden="true"></canvas>
+    <span class="mp__vol">
+      <button class="mp__btn mp__btn--sm" type="button" data-mp-mute aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z"/><path d="M11 5.5q1.6 2.5 0 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      <input type="range" min="0" max="1" step="0.05" value="0.8" data-mp-volume aria-label="Volume">
+    </span>
+    <button class="mp__btn mp__btn--sm" type="button" data-mp-full aria-label="Full screen"><svg viewBox="0 0 16 16"><path d="M2 2h5v2H4v3H2zM9 2h5v5h-2V4H9zM2 9h2v3h3v2H2zM12 9h2v5H9v-2h3z"/></svg></button>
+  </div>
+</div>
+
+<!-- Film texture over everything, and the CRT flicker used between pages -->
+<div class="crt" aria-hidden="true"><div class="crt__grade"></div><div class="crt__lines"></div><div class="crt__sweep"></div><div class="crt__grain"></div><div class="crt__vig"></div></div>
+<div class="flick" aria-hidden="true"><i class="flick__line"></i></div>
+
+<p class="load-error" data-load-error hidden></p>
+<noscript><p class="load-error">This site needs JavaScript to show the videos.</p></noscript>
+</body>
+</html>
