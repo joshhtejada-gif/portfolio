@@ -10,7 +10,6 @@ import { open as openWin, focus as focusWin, makeDraggable } from './windows.js'
 import { typewrite } from './typing.js';
 import { initQuotes } from './quotes.js';
 import { mountScreenRunners } from './runners.js';
-import { onTick } from './ticker.js';
 import { initLookbook } from './lookbook.js';
 import { initVault } from './vault.js';
 
@@ -26,9 +25,6 @@ export function initPages({ site, videos, frames }, { player, cds }) {
   const [role, place] = String(site.tagline || '').split(/\s+[—–-]\s+/);
   $('[data-role]').innerHTML = (role || '').split('/').map((w) => `<span style="display:block">${esc(w.trim())}</span>`).join('');
   $('[data-place]').textContent = place ? place.replace(/\//g, ' / ').replace(/\s+/g, ' ').trim() : '';
-  // the name's photocopy grain shimmers: a new noise seed every stop-motion frame
-  const xerox = document.querySelectorAll('#xerox feTurbulence');
-  onTick((k) => { if (!reducedMotion() && !$('.page--home').hidden) { xerox[0].setAttribute('seed', String(k % 9 + 1)); if (k % 3 === 0) xerox[1].setAttribute('seed', String((k / 3) % 7 + 1)); } });
   mountScreenRunners($('[data-runners="pc"]'));
   const tilt = $('.pc__tilt');
   addEventListener('pointermove', (e) => {
@@ -80,7 +76,7 @@ export function initPages({ site, videos, frames }, { player, cds }) {
   }).join('');
   photos.querySelectorAll('.clip').forEach((el, i) => { el.querySelector('img').src = shots[i].src; if (!el.dataset.id) el.tabIndex = -1; });
   playFrom(photos, videos);
-  const STICKY = [['#fff27a', '1vw', '12svh', -6], ['#ffb3c7', '43vw', '73svh', 5], ['#a9e4ff', '40vw', '4svh', 4], ['#b8f5a6', '2vw', '46svh', -3]];
+  const STICKY = [['#fff27a', '1vw', '12svh', -6], ['#ffb3c7', '43vw', '73svh', 5], ['#a9e4ff', '29vw', '75svh', 4], ['#b8f5a6', '2vw', '46svh', -3]];
   $('[data-stickies]').innerHTML = (a.stickies || []).map((t, i) => {
     const [c, x, y, r] = STICKY[i % STICKY.length];
     return `<p class="sticky" style="--c:${c};left:${x};top:${y};--r:${r}deg">${esc(t)}</p>`;

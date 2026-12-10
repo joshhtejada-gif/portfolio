@@ -13,6 +13,7 @@ import { initPages } from './pages.js';
 import { initPlayer } from './player.js';
 import { initCharacter } from './character.js';
 import { initMusic } from './music.js';
+import { initPrint } from './print.js';
 
 const PLACEHOLDERS = { name: 'Your name', tagline: 'One-line description', handle: '@handle' };
 
@@ -45,7 +46,8 @@ try {
   router = run('router', () => initRouter({ scene, files, site: content.site, enter: (p) => pages.enter(p) }));
   window.__router = router;
   window.__guy = run('character', initCharacter);
-  window.__music = run('music', () => initMusic({ button: document.querySelector('[data-music]'), label: document.querySelector('[data-music-label]') }));
+  window.__music = run('music', () => initMusic({ button: document.querySelector('[data-music]') }));
+  run('print', () => initPrint());
   document.documentElement.classList.add('is-ready');
   cursor.busy(500);
 } catch (e) {

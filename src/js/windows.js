@@ -3,7 +3,7 @@
 // its taskbar tab, and its title bar flickers grey → blue once when it takes focus.
 // A slight 8 s float lives in CSS.
 
-import { $$, reducedMotion } from './ui.js';
+import { $$, reducedMotion, sfx } from './ui.js';
 
 const rectOf = (el) => { const r = el.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height }; };
 
@@ -39,6 +39,7 @@ export function focus(win) {
 }
 
 export async function open(win, from) {
+  sfx(win.classList.contains('win--warn') ? 'ding' : 'open');
   if (!win || win.classList.contains('is-open')) return;
   const to = rectOf(win);
   const start = from || { left: to.left + to.width / 2 - 60, top: to.top + Math.min(to.height / 2, 120) - 14, width: 120, height: 28 };

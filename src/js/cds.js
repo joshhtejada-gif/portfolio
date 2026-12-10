@@ -1,6 +1,6 @@
 // Home: the strip of CDs across the middle of the screen (the A24-style strip, bigger).
 // - edge CDs ~120px, the ones near the centre up to ~400px; they scatter a little in depth
-//   and alternate in front of / behind the folder card
+//   and alternate in front of / behind the home computer
 // - the wheel (and sideways swipes, arrow keys) drives the strip with inertia (lerp 0.08);
 //   CDs turn a few degrees and shift in depth as they pass the centre
 // - every CD bobs 4–8px and spins slowly (one turn / 20 s)

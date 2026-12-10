@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Courier+Prime:wght@400;700&family=Inter:wght@200;300;400;500;600&family=Nunito:wght@700;800;900&family=VT323&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&family=Inter:wght@300;400;500;600&family=VT323&display=swap">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/pages.css">
 <link rel="stylesheet" href="css/player.css">
@@ -43,14 +43,87 @@
 <canvas class="gl gl--back" aria-hidden="true"></canvas>
 
 <svg class="defs" aria-hidden="true" focusable="false">
-  <!-- photocopy/film grain for the name on the computer: speckled ink dropout, re-seeded every frame -->
-  <filter id="xerox" x="-2%" y="-10%" width="104%" height="120%" color-interpolation-filters="sRGB">
-    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="2" result="n"/>
-    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -12 8.6" result="speck"/>
-    <feTurbulence type="fractalNoise" baseFrequency=".012 .9" numOctaves="1" seed="5" result="streak"/>
-    <feColorMatrix in="streak" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 5.6" result="scratch"/>
-    <feComposite in="speck" in2="scratch" operator="in" result="mask"/>
-    <feComposite in="SourceGraphic" in2="mask" operator="in"/>
+  <!-- the print look for all display text: rough edges, photocopy speckle, vertical scuffs, uneven ink, burnt-brown haze in spots.
+       Four patterns so no two quotes look copy-pasted; print.js re-seeds the grain every ~120 ms. -->
+  <filter id="print-1" x="-6%" y="-16%" width="112%" height="132%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="3" result="edge"/>
+    <feDisplacementMap in="SourceGraphic" in2="edge" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+    <feTurbulence class="print-grain" type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -14 10.7" result="speck"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".5 .012" numOctaves="2" seed="5" result="s"/>
+    <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8 7.1" result="scuff"/>
+    <feComposite in="speck" in2="scuff" operator="in" result="mask"/>
+    <feComposite in="rough" in2="mask" operator="in" result="ink"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="21" result="blot"/>
+    <feColorMatrix in="blot" type="matrix" values=".7 0 0 0 .66  .7 0 0 0 .66  .7 0 0 0 .66  0 0 0 0 1" result="tone"/>
+    <feBlend in="ink" in2="tone" mode="multiply" result="inkTone"/>
+    <feComposite in="inkTone" in2="ink" operator="in" result="inkU"/>
+    <feGaussianBlur in="ink" stdDeviation="5" result="haze"/>
+    <feFlood flood-color="#8a4a1e" flood-opacity=".38"/>
+    <feComposite in2="haze" operator="in" result="brownHaze"/>
+    <feColorMatrix in="blot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -6 3.4" result="spots"/>
+    <feComposite in="brownHaze" in2="spots" operator="in" result="brown"/>
+    <feMerge><feMergeNode in="brown"/><feMergeNode in="inkU"/></feMerge>
+  </filter>
+  <filter id="print-2" x="-6%" y="-16%" width="112%" height="132%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="8" result="edge"/>
+    <feDisplacementMap in="SourceGraphic" in2="edge" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+    <feTurbulence class="print-grain" type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -14 10.7" result="speck"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".5 .018" numOctaves="2" seed="17" result="s"/>
+    <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8 7.1" result="scuff"/>
+    <feComposite in="speck" in2="scuff" operator="in" result="mask"/>
+    <feComposite in="rough" in2="mask" operator="in" result="ink"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="9" result="blot"/>
+    <feColorMatrix in="blot" type="matrix" values=".7 0 0 0 .66  .7 0 0 0 .66  .7 0 0 0 .66  0 0 0 0 1" result="tone"/>
+    <feBlend in="ink" in2="tone" mode="multiply" result="inkTone"/>
+    <feComposite in="inkTone" in2="ink" operator="in" result="inkU"/>
+    <feGaussianBlur in="ink" stdDeviation="5" result="haze"/>
+    <feFlood flood-color="#8a4a1e" flood-opacity=".38"/>
+    <feComposite in2="haze" operator="in" result="brownHaze"/>
+    <feColorMatrix in="blot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -6 3.4" result="spots"/>
+    <feComposite in="brownHaze" in2="spots" operator="in" result="brown"/>
+    <feMerge><feMergeNode in="brown"/><feMergeNode in="inkU"/></feMerge>
+  </filter>
+  <filter id="print-3" x="-6%" y="-16%" width="112%" height="132%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="14" result="edge"/>
+    <feDisplacementMap in="SourceGraphic" in2="edge" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+    <feTurbulence class="print-grain" type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="23" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -14 10.7" result="speck"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".5 .009" numOctaves="2" seed="2" result="s"/>
+    <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8 7.1" result="scuff"/>
+    <feComposite in="speck" in2="scuff" operator="in" result="mask"/>
+    <feComposite in="rough" in2="mask" operator="in" result="ink"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="30" result="blot"/>
+    <feColorMatrix in="blot" type="matrix" values=".7 0 0 0 .66  .7 0 0 0 .66  .7 0 0 0 .66  0 0 0 0 1" result="tone"/>
+    <feBlend in="ink" in2="tone" mode="multiply" result="inkTone"/>
+    <feComposite in="inkTone" in2="ink" operator="in" result="inkU"/>
+    <feGaussianBlur in="ink" stdDeviation="5" result="haze"/>
+    <feFlood flood-color="#8a4a1e" flood-opacity=".38"/>
+    <feComposite in2="haze" operator="in" result="brownHaze"/>
+    <feColorMatrix in="blot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -6 3.4" result="spots"/>
+    <feComposite in="brownHaze" in2="spots" operator="in" result="brown"/>
+    <feMerge><feMergeNode in="brown"/><feMergeNode in="inkU"/></feMerge>
+  </filter>
+  <filter id="print-4" x="-6%" y="-16%" width="112%" height="132%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="2" seed="6" result="edge"/>
+    <feDisplacementMap in="SourceGraphic" in2="edge" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+    <feTurbulence class="print-grain" type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="31" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -14 10.7" result="speck"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".5 .015" numOctaves="2" seed="12" result="s"/>
+    <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8 7.1" result="scuff"/>
+    <feComposite in="speck" in2="scuff" operator="in" result="mask"/>
+    <feComposite in="rough" in2="mask" operator="in" result="ink"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="15" result="blot"/>
+    <feColorMatrix in="blot" type="matrix" values=".7 0 0 0 .66  .7 0 0 0 .66  .7 0 0 0 .66  0 0 0 0 1" result="tone"/>
+    <feBlend in="ink" in2="tone" mode="multiply" result="inkTone"/>
+    <feComposite in="inkTone" in2="ink" operator="in" result="inkU"/>
+    <feGaussianBlur in="ink" stdDeviation="5" result="haze"/>
+    <feFlood flood-color="#8a4a1e" flood-opacity=".38"/>
+    <feComposite in2="haze" operator="in" result="brownHaze"/>
+    <feColorMatrix in="blot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -6 3.4" result="spots"/>
+    <feComposite in="brownHaze" in2="spots" operator="in" result="brown"/>
+    <feMerge><feMergeNode in="brown"/><feMergeNode in="inkU"/></feMerge>
   </filter>
   <filter id="guy-boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="1" seed="1"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
 </svg>
@@ -59,7 +132,7 @@
 <header class="tpl-head" aria-label="Page">
   <span class="tpl-head__left"><a class="tpl-head__back" href="#" data-back hidden>◂ desktop</a><span class="tpl-head__slash" data-back-slash hidden>/</span><span data-head-left>joshh tejada</span></span>
   <span class="tpl-head__line" aria-hidden="true"></span>
-  <span class="tpl-head__right"><button class="tpl-head__music" type="button" data-music aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-music-label>music off</span></button><span data-head-right>page 00</span></span>
+  <span class="tpl-head__right"><button class="tpl-head__sound" type="button" data-music aria-pressed="false" aria-label="Sound is off. Turn on music and sound effects"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 5.5h3.5L10 2v12L5.5 10.5H2z" fill="currentColor"/><path class="snd-on" d="M13 5q2 3 0 6M15.5 3q4 5 0 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="snd-off" d="M13 5.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button><span data-head-right>page 00</span></span>
 </header>
 
 <main id="main" class="pages">

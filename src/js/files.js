@@ -1,7 +1,7 @@
 // The floating 3D desktop files: which ones sit on each page, where, and their HTML side:
 // a label in a clean system font under each one plus an invisible hit area over it, so they
 // work with the mouse, the keyboard and screen readers. Positions are in screen terms
-// (nx, ny from -1 to 1, depth = distance from the camera) so they hug the folder card at any
+// (nx, ny from -1 to 1, depth = distance from the camera) so they hug the home computer at any
 // screen size; `mobile` gives a phone position. front: drawn in front of the page's HTML.
 
 import { esc } from './ui.js';
@@ -31,7 +31,7 @@ export const FILES = {
     { id: 'ig', label: 'instagram · @lanesw1tch1n', icon: 'camera', href: 'ig', nx: -0.6, ny: 0.4, depth: 8.5, front: true, size: 0.9, mobile: [-0.55, 0.6, 9] },
     { id: 'tt', label: 'tiktok · @joshhtejada', icon: 'musiccd', href: 'tt', nx: 0.62, ny: 0.44, depth: 9, front: true, size: 0.9, mobile: [0.55, 0.6, 9] },
     { id: 'mail', label: 'email · joshhtejada@gmail.com', icon: 'mail', href: 'mail', nx: 0.56, ny: -0.52, depth: 8, front: true, size: 0.85, mobile: [0.5, -0.62, 8.5] },
-    { id: 'ct-crt', decor: true, label: 'my computer', icon: 'crt', nx: -0.86, ny: -0.2, depth: 12, size: 1.35 },
+    { id: 'ct-crt', decor: true, label: 'my computer', icon: 'crt', nx: 0.88, ny: -0.04, depth: 12, size: 1.2 },
   ],
 };
 

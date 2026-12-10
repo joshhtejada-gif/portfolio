@@ -4,7 +4,7 @@
 // reverses it: the flicker, then the file flies from the camera back to its spot.
 // Pages live in the URL hash (#lookbook, #about…) so back/forward and links work.
 
-import { $, $$, reducedMotion, sleep } from './ui.js';
+import { $, $$, reducedMotion, sleep, sfx } from './ui.js';
 
 export const PAGES = ['home', 'lookbook', 'about', 'vault', 'contact'];
 const NUM = { home: '00', lookbook: '01', about: '02', vault: '03', contact: '04' };
@@ -46,6 +46,7 @@ export function initRouter({ scene, files, site, enter }) {
 
   // the CRT flicker: the picture collapses to a bright line, swaps, and opens back up
   function flicker(mid) {
+    sfx('crt');
     if (reducedMotion()) { mid(); return Promise.resolve(); }
     const T = 500, ease = 'steps(10, end)';
     flick.animate([{ opacity: 0 }, { opacity: 1, offset: 0.28 }, { opacity: 1, offset: 0.5 }, { opacity: 0 }], { duration: T, easing: ease });
@@ -60,6 +61,9 @@ export function initRouter({ scene, files, site, enter }) {
   async function go(next, { file, push = true } = {}) {
     if (busy || next === current || !PAGES.includes(next)) return;
     busy = true;
+    try { await travel(next, { file, push }); } catch (e) { console.warn('[router]', e); show(next); } finally { busy = false; }
+  }
+  async function travel(next, { file, push }) {
     const prev = current;
     if (push) history.pushState({ page: next }, '', next === 'home' ? location.pathname : `#${next}`);
     const out = pageEl(prev);
@@ -70,14 +74,13 @@ export function initRouter({ scene, files, site, enter }) {
       out.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-out', fill: 'forwards' });
       await scene.zoomIn(fileId);
     } else {
-      await out.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reducedMotion() ? 1 : 200, easing: 'ease-out', fill: 'forwards' }).finished;
+      await out.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reducedMotion() ? 1 : 200, easing: 'ease-out', fill: 'forwards' }).finished.catch(() => {});
     }
     await flicker(() => { out.getAnimations().forEach((a) => a.cancel()); show(next); });
     if (next === 'home' && FILE_OF[prev]) await scene.zoomOut(FILE_OF[prev]);
-    busy = false;
   }
 
-  // nav: folder tabs, back links, close buttons, Esc
+  // nav: the computer menu, back links, close buttons, Esc
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-go], [data-back], [data-home]');
     if (!a) return;

@@ -31,3 +31,6 @@ export function rng(seed) {
 }
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Ask for a short sound effect (music.js plays it only when sound is on and no video is playing). */
+export const sfx = (name) => document.dispatchEvent(new CustomEvent('sfx', { detail: name }));

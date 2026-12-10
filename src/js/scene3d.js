@@ -4,7 +4,7 @@
 // shadows on the grass.
 //
 // Two canvases share one scene. The back canvas draws everything behind the page's HTML;
-// the front canvas draws only the "front" files, so they can overlap the folder card and
+// the front canvas draws only the "front" files, so they can overlap the home computer and
 // the CDs. Front files still cast their shadows in the back canvas.
 
 import * as THREE from 'three';

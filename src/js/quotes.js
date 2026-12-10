@@ -65,7 +65,7 @@ const FX = {
   async grain(el) {
     const ch = split(el, 'ch');
     ch.forEach((c) => { c.style.translate = `${rand(-10, 10).toFixed(0)}px ${rand(-8, 8).toFixed(0)}px`; c.style.rotate = `${rand(-5, 5).toFixed(1)}deg`; });
-    el.style.cssText += `;background:url(${grainURL()}) 0 0/160px, #fff;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none`;
+    el.style.cssText += `;background:url(${grainURL()}) 0 0/160px, #6ccbe6;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none`;
     await el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: 'steps(7, end)', fill: 'backwards' }).finished;
     ch.forEach((c) => { c.style.translate = ''; c.style.rotate = ''; });   // snap into place
     await sleep(160);
@@ -119,6 +119,7 @@ export function initQuotes(site) {
       setTimeout(async () => {
         el.style.visibility = '';
         await FX[el.dataset.fx]?.(el);
+        el.style.animationDelay = `-${rand(0, 8).toFixed(2)}s`;
         el.classList.add('is-settled');
         flickerLoop(el);
       }, 650);

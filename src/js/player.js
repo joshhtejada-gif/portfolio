@@ -7,7 +7,7 @@
 // Videos without a file yet (the samples) play a generated stand-in, marked "sample video".
 // It's a real dialog: focus stays inside, Esc closes, focus goes back to the CD.
 
-import { $, $$, esc, reducedMotion } from './ui.js';
+import { $, $$, esc, reducedMotion, sfx } from './ui.js';
 import { posterFor, paintSample, paletteFor, seedFor, labelSample } from './posters.js';
 import { zoom, focus, makeDraggable } from './windows.js';
 
@@ -291,6 +291,7 @@ export function initPlayer({ taskbar, busy = () => {} }) {
   async function close() {
     if (!cur || busyFlag) return;
     busyFlag = true;
+    sfx('close');
     pause();
     soundBtn.hidden = true;
     const mid = midPoint();

@@ -1,6 +1,6 @@
 /* Base: a bright 3D desktop scene with a thin cinematic template layer on top.
    Everything lives on one screen per page (no page scroll). Stacking, bottom to top:
-   back 3D canvas → files behind the page (labels z 8) → back CDs (z 1–12) → folder (15) →
+   back 3D canvas → files behind the page (labels z 8) → back CDs (z 1–12) → computer (15) →
    quotes (16) → front CDs (20–32) → front 3D canvas (40) → front labels (45) →
    character (50) → hovered CD (100) → header (60) → player (76) → film (85) → flicker (90). */
 
@@ -15,12 +15,10 @@
   --sans: Inter, "Helvetica Neue", Arial, sans-serif;
   /* the two text styles from the references: a bold rounded wordmark, and thin lowercase [ bracketed ] captions */
   --poster: Anton, "Helvetica Neue Condensed Bold", "Arial Narrow", Impact, sans-serif;   /* the tall condensed poster type on the computer */
-  --round: Nunito, "Arial Rounded MT Bold", "Helvetica Rounded", sans-serif;
   --thin: "Helvetica Neue", Inter, Arial, sans-serif;
   --mono: "Courier Prime", "Courier New", monospace;
   --lcd: VT323, "Lucida Console", monospace;
   --helv: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --hand: Caveat, "Comic Sans MS", cursive;
 
   --raised: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
   --pressed: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
@@ -75,8 +73,6 @@ a { color: inherit; }
 .tpl-head__slash { margin: 0 6px; opacity: .7; }
 .tpl-head__line { flex: 1; height: 1px; background: rgba(255, 255, 255, .85); transform-origin: left; box-shadow: 0 0 6px rgba(150, 200, 255, .8), 0 1px 2px rgba(0, 0, 0, .2); }
 .tpl-head__right { display: flex; align-items: center; gap: 16px; }
-.tpl-head__music { pointer-events: auto; display: inline-flex; align-items: center; gap: 7px; padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-shadow: inherit; }
-.tpl-head__music:hover { color: #fff; text-decoration: underline; }
 .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
 .eq i { width: 2px; height: 3px; background: currentColor; box-shadow: 0 0 4px rgba(160, 205, 255, .9); }
 .is-music .eq i { animation: eq .9s steps(4, end) infinite; }
@@ -178,7 +174,7 @@ html.is-busy, html.is-busy * { cursor: var(--cur-wait, wait) !important; }
 .tooltip { display: inline-block; padding: 3px 7px; background: var(--tip); color: #000; border: 1px solid #000; font: 12px/1.35 var(--ui); box-shadow: 2px 2px 0 rgba(0, 0, 0, .3); }
 
 /* ---------- the character on the grass ---------- */
-.guy { position: fixed; left: 0; bottom: 14px; z-index: 50; height: clamp(96px, 15svh, 150px); aspect-ratio: 340 / 480; pointer-events: none; will-change: transform; }
+.guy { position: fixed; left: 0; bottom: 14px; z-index: 39;   /* under the front 3D files and their labels, so he never covers a button */ height: clamp(96px, 15svh, 150px); aspect-ratio: 340 / 480; pointer-events: none; will-change: transform; }
 .guy__body { width: 100%; height: 100%; transform-origin: 50% 100%; }
 .guy img { width: 100%; height: 100%; filter: url(#guy-boil); }
 .guy__shadow { position: absolute; left: 8%; right: 2%; bottom: -6px; height: 16px; border-radius: 50%; background: radial-gradient(closest-side, rgba(10, 40, 10, .45), rgba(10, 40, 10, 0)); }
@@ -201,8 +197,6 @@ html[data-page="vault"] .guy { z-index: 21; }   /* behind the vault's wall of cl
 .flick { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0; background: #05070c; display: grid; place-items: center; }
 .flick__line { display: block; width: 100%; height: 100%; background: linear-gradient(#fff, #cfe6ff); opacity: 0; transform-origin: 50% 50%; }
 
-/* placeholders */
-.ph { color: inherit; opacity: .85; background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .12) 0 5px, transparent 5px 10px); outline: 1px dashed currentColor; outline-offset: 1px; padding: 0 .2em; }
 .sample-tag { display: inline-block; padding: 1px 5px; background: var(--tip); color: #000; border: 1px solid #000; font: 11px/1.3 var(--ui); }
 .load-error { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 95; max-width: 560px; margin: 0 auto; padding: 12px 16px; background: var(--tip); color: #000; border: 1px solid #000; }
 .load-error[hidden] { display: none; }
