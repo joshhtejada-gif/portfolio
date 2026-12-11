@@ -8,15 +8,15 @@ import { esc } from './ui.js';
 
 export const FILES = {
   home: [
-    { id: 'lookbook', label: 'lookbook.zip', icon: 'zip', page: 'lookbook', nx: -0.6, ny: 0.5, depth: 8.6, front: true, size: 0.85, mobile: [-0.62, -0.06, 9] },
-    { id: 'about', label: 'about_me.txt', icon: 'notepad', page: 'about', nx: 0.6, ny: 0.3, depth: 8.8, front: true, size: 0.82, mobile: [0.62, -0.06, 9] },
-    { id: 'vault', label: 'vault.zip', icon: 'vaultzip', page: 'vault', nx: -0.74, ny: -0.1, depth: 11, size: 1.05, mobile: [-0.62, -0.78, 9] },
-    { id: 'contact', label: 'contact.exe', icon: 'exe', page: 'contact', nx: 0.7, ny: -0.5, depth: 8, front: true, size: 0.85, mobile: [0.62, -0.78, 8.5] },
-    { id: 'drive', decor: true, label: 'drive (D:)', icon: 'cddrive', nx: -0.86, ny: 0.62, depth: 14, size: 1.15 },
-    { id: 'camera', decor: true, label: 'camera.png', icon: 'camera', nx: 0.84, ny: 0.66, depth: 13, size: 1.05 },
-    { id: 'bin', decor: true, label: 'recycle bin', icon: 'bin', nx: -0.86, ny: -0.66, depth: 7.5, front: true, size: 0.75 },
-    { id: 'crt', decor: true, label: 'my computer', icon: 'crt', nx: 0.9, ny: 0.0, depth: 12.5, size: 1.1 },
-    { id: 'music', action: 'music', label: 'endurance.wav', icon: 'musiccd', nx: 0.34, ny: 0.86, depth: 17, size: 1.15, phone: false },   // on phones the header's music button does this
+    { id: 'lookbook', label: 'lookbook.zip', icon: 'zip', page: 'lookbook', nx: -0.66, ny: 0.56, depth: 8.6, front: true, size: 0.85, mobile: [-0.62, -0.06, 9] },
+    { id: 'about', label: 'about_me.txt', icon: 'notepad', page: 'about', nx: 0.67, ny: 0.34, depth: 8.8, front: true, size: 0.82, mobile: [0.62, -0.06, 9] },
+    { id: 'vault', label: 'vault.zip', icon: 'vaultzip', page: 'vault', nx: -0.84, ny: 0.16, depth: 10, front: true, size: 0.9, mobile: [-0.62, -0.78, 9] },
+    { id: 'contact', label: 'contact.exe', icon: 'exe', page: 'contact', nx: 0.76, ny: -0.58, depth: 8, front: true, size: 0.85, mobile: [0.62, -0.78, 8.5] },
+    { id: 'drive', decor: true, label: 'drive (D:)', icon: 'cddrive', nx: -0.9, ny: 0.72, depth: 14, size: 1.15 },
+    { id: 'camera', decor: true, label: 'camera.png', icon: 'camera', nx: 0.9, ny: 0.74, depth: 13, size: 1.05 },
+    { id: 'bin', decor: true, label: 'recycle bin', icon: 'bin', nx: -0.9, ny: -0.74, depth: 7.5, front: true, size: 0.75 },
+    { id: 'crt', decor: true, label: 'my computer', icon: 'crt', nx: 0.9, ny: 0.02, depth: 12.5, size: 1.1 },
+    { id: 'music', action: 'music', label: 'endurance.wav', icon: 'musiccd', nx: 0.54, ny: 0.84, depth: 17, size: 1.05, phone: false },   // on phones the header's music button does this
   ],
   lookbook: [
     { id: 'lb-crt', decor: true, label: 'my computer', icon: 'crt', nx: -0.8, ny: 0.5, depth: 11, size: 1.4 },
@@ -28,10 +28,10 @@ export const FILES = {
   ],
   vault: [],   // nothing floats over the vault's wall of clips
   contact: [
-    { id: 'ig', label: 'instagram · @lanesw1tch1n', icon: 'camera', href: 'ig', nx: -0.6, ny: 0.4, depth: 8.5, front: true, size: 0.9, mobile: [-0.55, 0.6, 9] },
-    { id: 'tt', label: 'tiktok · @joshhtejada', icon: 'musiccd', href: 'tt', nx: 0.62, ny: 0.44, depth: 9, front: true, size: 0.9, mobile: [0.55, 0.6, 9] },
-    { id: 'mail', label: 'email · joshhtejada@gmail.com', icon: 'mail', href: 'mail', nx: 0.56, ny: -0.52, depth: 8, front: true, size: 0.85, mobile: [0.5, -0.62, 8.5] },
-    { id: 'ct-crt', decor: true, label: 'my computer', icon: 'crt', nx: 0.88, ny: -0.04, depth: 12, size: 1.2 },
+    { id: 'ig', label: 'instagram · @lanesw1tch1n', icon: 'camera', href: 'ig', nx: -0.68, ny: 0.48, depth: 8.5, front: true, size: 0.9, mobile: [-0.55, 0.6, 9] },
+    { id: 'tt', label: 'tiktok · @joshhtejada', icon: 'musiccd', href: 'tt', nx: 0.7, ny: 0.5, depth: 9, front: true, size: 0.9, mobile: [0.55, 0.6, 9] },
+    { id: 'mail', label: 'email · joshhtejada@gmail.com', icon: 'mail', href: 'mail', nx: 0.64, ny: -0.62, depth: 8, front: true, size: 0.85, mobile: [0.5, -0.62, 8.5] },
+    { id: 'ct-crt', decor: true, label: 'my computer', icon: 'crt', nx: -0.9, ny: -0.7, depth: 12, size: 1.2 },
   ],
 };
 

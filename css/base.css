@@ -1,7 +1,7 @@
 /* Base: a bright 3D desktop scene with a thin cinematic template layer on top.
    Everything lives on one screen per page (no page scroll). Stacking, bottom to top:
    back 3D canvas → files behind the page (labels z 8) → back CDs (z 1–12) → computer (15) →
-   quotes (16) → front CDs (20–32) → front 3D canvas (40) → front labels (45) →
+   front CDs (20–32) → front 3D canvas (40) → front labels (45) →
    character (50) → hovered CD (100) → header (60) → player (76) → film (85) → flicker (90). */
 
 :root {
@@ -14,7 +14,6 @@
   --ui: Tahoma, "Segoe UI", Verdana, Geneva, sans-serif;
   --sans: Inter, "Helvetica Neue", Arial, sans-serif;
   /* the two text styles from the references: a bold rounded wordmark, and thin lowercase [ bracketed ] captions */
-  --poster: Anton, "Helvetica Neue Condensed Bold", "Arial Narrow", Impact, sans-serif;   /* the tall condensed poster type on the computer */
   --thin: "Helvetica Neue", Inter, Arial, sans-serif;
   --mono: "Courier Prime", "Courier New", monospace;
   --lcd: VT323, "Lucida Console", monospace;
@@ -32,7 +31,7 @@
 [hidden] { display: none !important; }   /* component display rules must never un-hide things */
 * { min-width: 0; }
 html, body { height: 100%; }
-html { background: #7fb4ee; color: #fff; -webkit-text-size-adjust: 100%; overflow: hidden; }
+html { background: #0a1230; color: #fff; -webkit-text-size-adjust: 100%; overflow: hidden; }
 body { margin: 0; overflow: hidden; font: 14px/1.45 var(--sans); overscroll-behavior: none; }
 h1, h2, h3 { margin: 0; font-weight: 400; }
 p, ul, ol, figure, blockquote, pre, dl { margin: 0; }
@@ -50,6 +49,7 @@ a { color: inherit; }
 .gl { position: fixed; inset: 0; width: 100vw; height: 100svh; pointer-events: none; }
 .gl--back { z-index: 0; }
 .gl--front { z-index: 40; }
+.gl--fx { z-index: 0; }   /* sky events: above the 3D scene, below everything you can click */
 
 /* ---------- pages: one screen each, no scrolling ---------- */
 .pages { position: relative; height: 100svh; overflow: clip; }   /* off-screen CDs never widen the page */
@@ -57,8 +57,8 @@ a { color: inherit; }
 .page[hidden] { display: none; }
 .page__bg {
   position: absolute; left: 50%; top: 52%; width: min(78vw, 1100px); aspect-ratio: 4 / 3; max-height: 82svh;
-  translate: -50% -50%; z-index: 2; border-radius: 6px; overflow: hidden; opacity: .55;
-  background: #345 center / cover; filter: blur(14px) saturate(1.1); transform: rotate(-1.5deg);
+  translate: -50% -50%; z-index: 2; border-radius: 6px; overflow: hidden; opacity: .3;
+  background: #345 center / cover; filter: blur(14px) saturate(1.05) brightness(.75); transform: rotate(-1.5deg);
 }
 
 /* ---------- template layer (header line, dashed text boxes) ---------- */
@@ -140,7 +140,7 @@ html.is-busy, html.is-busy * { cursor: var(--cur-wait, wait) !important; }
 /* ---------- windows (Win98/XP) ---------- */
 .win {
   position: absolute; padding: 3px; background: var(--grey); color: #000; font: 13px/1.45 var(--ui);
-  box-shadow: var(--raised), var(--drop);
+  box-shadow: var(--raised), var(--drop), 0 0 38px 4px rgba(110, 160, 255, .32), 0 0 110px 22px rgba(70, 120, 255, .14);   /* screens glow at night */
   translate: var(--dx, 0px) var(--dy, 0px);
   animation: wfloat 8s ease-in-out infinite; animation-delay: var(--fd, 0s);
 }
@@ -191,9 +191,9 @@ html[data-page="vault"] .guy { z-index: 21; }   /* behind the vault's wall of cl
   0% { transform: translate(0, 0); } 16.6% { transform: translate(-37px, 21px); } 33.3% { transform: translate(53px, -11px); }
   50% { transform: translate(-19px, -47px); } 66.6% { transform: translate(71px, 33px); } 83.3% { transform: translate(-61px, 5px); }
 }
-.crt__vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 58%, rgba(20, 30, 60, .22)); }
+.crt__vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(4, 8, 24, .45)); }
 /* film grade: a warm lift in the highlights and a soft halation bloom, like the reference stills */
-.crt__grade { position: absolute; inset: 0; mix-blend-mode: soft-light; background: linear-gradient(180deg, rgba(255, 214, 170, .2), rgba(255, 190, 140, .08) 55%, rgba(40, 60, 90, .14)); }
+.crt__grade { position: absolute; inset: 0; mix-blend-mode: soft-light; background: linear-gradient(180deg, rgba(150, 175, 255, .12), rgba(90, 110, 190, .05) 55%, rgba(8, 12, 32, .2)); }   /* night: cool, a touch of film */
 .flick { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0; background: #05070c; display: grid; place-items: center; }
 .flick__line { display: block; width: 100%; height: 100%; background: linear-gradient(#fff, #cfe6ff); opacity: 0; transform-origin: 50% 50%; }
 

@@ -88,6 +88,16 @@ export function initCharacter() {
     if (d < 130 && now > hopCool) { state = 'hop'; until = now + 4 * (1000 / FPS); hopCool = now + 2500; }
   }, { passive: true });
 
+  // a UFO or a shooting star: he turns toward it, hops, and stops to watch for a moment
+  document.addEventListener('sky:event', (e) => {
+    if (reducedMotion() || dancing) return;
+    const r = guy.getBoundingClientRect(), sx = e.detail?.x ?? innerWidth / 2;
+    dir = sx < r.left + r.width / 2 ? -1 : 1;
+    const now = performance.now();
+    state = 'hop'; until = now + 4 * (1000 / FPS);
+    setTimeout(() => { if (state === 'walk' || state === 'hop') { state = 'look'; until = performance.now() + 2200; } }, 420);
+  });
+
   addEventListener('resize', () => { x = Math.min(x, innerWidth - W() - 8); place(); });
   // when a video plays he bounces in place to the beat
   document.addEventListener('media:state', (e) => { dancing = !!e.detail?.playing; });

@@ -14,6 +14,7 @@ import { initPlayer } from './player.js';
 import { initCharacter } from './character.js';
 import { initMusic } from './music.js';
 import { initPrint } from './print.js';
+import { initSkyFx } from './skyfx.js';
 
 const PLACEHOLDERS = { name: 'Your name', tagline: 'One-line description', handle: '@handle' };
 
@@ -48,6 +49,7 @@ try {
   window.__guy = run('character', initCharacter);
   window.__music = run('music', () => initMusic({ button: document.querySelector('[data-music]') }));
   run('print', () => initPrint());
+  window.__sky = run('sky', () => initSkyFx({ scene }));
   document.documentElement.classList.add('is-ready');
   cursor.busy(500);
 } catch (e) {

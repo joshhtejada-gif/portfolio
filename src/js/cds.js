@@ -33,10 +33,10 @@ export function initCds({ featured, videos }, { player }) {
     W = innerWidth; H = innerHeight;
     const phone = W < 700;
     base = phone ? Math.round(W * 0.2) : Math.round(Math.min(130, Math.max(96, H * 0.13)));
-    peak = phone ? (W * 0.7) / base - 1 : Math.min(420, H * 0.46) / base - 1;   // centre CD ≈ 70% of a phone, ≈ 360–420px on desktop
-    spacing = base * 1.06;
+    peak = phone ? (W * 0.66) / base - 1 : Math.min(400, H * 0.44) / base - 1;   // centre CD ≈ 70% of a phone, ≈ 360–420px on desktop
+    spacing = base * 1.2;
     sigma = phone ? W * 0.3 : W * 0.15;
-    cy = H * (phone ? 0.66 : 0.63);
+    cy = H * (phone ? 0.68 : 0.665);
     const copies = Math.max(2, Math.ceil(16 / n));
     T = n * copies;
     box.style.setProperty('--s0', `${base}px`);

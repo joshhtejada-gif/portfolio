@@ -59,8 +59,6 @@ export function initVault(page, { videos, player }) {
         <figcaption class="vtile__cap">${esc(v.title)}${v.runtime ? ` · ${esc(v.runtime)}` : ''} · ${esc(v.year)}</figcaption>
       </figure>`;
     }).join('')}</div>`;
-    const q = page.querySelector('.q--vault');
-    if (q) wall.querySelector('.vwall').append(q);
     wall.querySelectorAll('.vtile').forEach((t, i) => {
       const v = items[i];
       posterFor(v, { width: 480 }).then((u) => { t.querySelector('video').poster = u; }).catch(() => {});

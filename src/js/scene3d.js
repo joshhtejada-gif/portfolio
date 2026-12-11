@@ -9,7 +9,7 @@
 
 import * as THREE from 'three';
 import { iconParts } from './pixelart.js';
-import { reducedMotion } from './ui.js';
+import { reducedMotion, rng } from './ui.js';
 
 const FRONT = 1;                       // layer for files drawn in front of the HTML
 const FOV = 38;
@@ -28,8 +28,8 @@ function grassTexture() {
   const N = 512, c = document.createElement('canvas');
   c.width = c.height = N;
   const x = c.getContext('2d');
-  x.fillStyle = '#4d9a2c'; x.fillRect(0, 0, N, N);
-  const G = ['#3b8622', '#58a834', '#6cbd40', '#2f781d', '#80cc4f', '#468f28'];
+  x.fillStyle = '#16302a'; x.fillRect(0, 0, N, N);   // night: dark blue-green, a few moonlit blades
+  const G = ['#10261f', '#1b3d31', '#24493c', '#0d1f19', '#2e5a4a', '#173529'];
   for (let i = 0; i < 14000; i++) {
     const px = Math.random() * N, py = Math.random() * N, l = 3 + Math.random() * 8, a = -Math.PI / 2 + (Math.random() - 0.5) * 0.9;
     x.strokeStyle = G[(Math.random() * G.length) | 0];
@@ -59,13 +59,16 @@ function cloudTexture(seed) {
     const rad = H * (0.12 + 0.2 * r()) * (1 - Math.abs(t - 0.5));
     const py = base - rad * (0.4 + 0.9 * r());
     const g = x.createRadialGradient(px, py, rad * 0.1, px, py, rad);
-    g.addColorStop(0, 'rgba(255,255,255,0.95)'); g.addColorStop(0.6, 'rgba(250,252,255,0.75)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    g.addColorStop(0, 'rgba(62,76,122,0.9)'); g.addColorStop(0.6, 'rgba(48,60,102,0.62)'); g.addColorStop(1, 'rgba(40,52,92,0)');
     x.fillStyle = g; x.beginPath(); x.arc(px, py, rad, 0, Math.PI * 2); x.fill();
   }
-  // a cool shade along the underside
+  // moonlit edges on the upper-left (the moon's side), a darker underside
   x.globalCompositeOperation = 'source-atop';
+  const lit = x.createLinearGradient(0, 0, W * 0.6, H * 0.7);
+  lit.addColorStop(0, 'rgba(205,218,255,0.62)'); lit.addColorStop(0.35, 'rgba(150,170,230,0.18)'); lit.addColorStop(0.6, 'rgba(0,0,0,0)');
+  x.fillStyle = lit; x.fillRect(0, 0, W, H);
   const sh = x.createLinearGradient(0, H * 0.35, 0, H * 0.8);
-  sh.addColorStop(0, 'rgba(170,195,230,0)'); sh.addColorStop(1, 'rgba(150,178,220,0.55)');
+  sh.addColorStop(0, 'rgba(10,16,40,0)'); sh.addColorStop(1, 'rgba(10,16,40,0.45)');
   x.fillStyle = sh; x.fillRect(0, 0, W, H);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
@@ -149,7 +152,7 @@ export function initScene({ back, front }) {
     r.setPixelRatio(dpr);
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.ACESFilmicToneMapping;
-    r.toneMappingExposure = 1.05;
+    r.toneMappingExposure = 1.0;
     if (alpha) r.setClearColor(0x000000, 0);
     return r;
   };
@@ -158,25 +161,26 @@ export function initScene({ back, front }) {
   rBack.shadowMap.type = THREE.PCFShadowMap;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0xc4dcf5, 45, 175);
+  scene.fog = new THREE.Fog(0x0d1736, 45, 175);   // night haze
   const camera = new THREE.PerspectiveCamera(FOV, innerWidth / innerHeight, 0.1, 600);
   const camFront = camera.clone();
   camFront.layers.set(FRONT);
   const BASE = new THREE.Vector3(0, 1.75, 10), LOOK = new THREE.Vector3(0, 1.95, 0);
   camera.position.copy(BASE); camera.lookAt(LOOK);
 
-  // sky
-  const sunDir = new THREE.Vector3(-0.45, 0.62, -0.64).normalize();
+  // sky (night): the moon sits upper left; its direction also aims the moonlight and its shadows
+  const sunDir = new THREE.Vector3(-0.33, 0.25, -0.91).normalize();
   const sky = new THREE.Mesh(
     new THREE.SphereGeometry(420, 32, 16),
     new THREE.ShaderMaterial({
       side: THREE.BackSide, depthWrite: false, fog: false, toneMapped: false,
-      uniforms: { zenith: { value: new THREE.Color('#1d5fd2') }, mid: { value: new THREE.Color('#4f95ec') }, horizon: { value: new THREE.Color('#cfe5ff') }, sun: { value: sunDir } },
+      uniforms: { zenith: { value: new THREE.Color('#0a1230') }, mid: { value: new THREE.Color('#121c46') }, horizon: { value: new THREE.Color('#1c2a5c') }, sun: { value: sunDir } },
       vertexShader: 'varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
       fragmentShader: `uniform vec3 zenith; uniform vec3 mid; uniform vec3 horizon; uniform vec3 sun; varying vec3 vDir;
         void main(){ float h = clamp(vDir.y, -0.1, 1.0);
           vec3 c = mix(horizon, mid, smoothstep(0.0, 0.18, h)); c = mix(c, zenith, smoothstep(0.18, 0.75, h));
-          float s = max(dot(normalize(vDir), sun), 0.0); c += vec3(1.0, 0.97, 0.9) * (pow(s, 90.0) * 0.8 + pow(s, 8.0) * 0.12);
+          c += vec3(0.22, 0.3, 0.55) * exp(-h * h / 0.0025) * 0.55;                       // faint glow along the horizon
+          float s = max(dot(normalize(vDir), sun), 0.0); c += vec3(0.5, 0.58, 0.85) * (pow(s, 60.0) * 0.22 + pow(s, 7.0) * 0.07);   // moon halo in the air
           gl_FragColor = vec4(c, 1.0);
           #include <colorspace_fragment>
         }`,
@@ -184,19 +188,82 @@ export function initScene({ back, front }) {
   );
   scene.add(sky);
 
+  // stars: three layers (tiny, small, a few bright ones), each twinkling on its own clock (0.3 → 1, 2–6 s);
+  // the bright ones throw a little 4-point sparkle now and then. They keep twinkling under reduced motion.
+  const starT = { value: 0 };
+  const starLayer = (n, size, bright, seed) => {
+    const rr = rng(seed), pos = [], ph = [], per = [], sz = [], br = [];
+    for (let i = 0; i < n; i++) {
+      const th = (rr() - 0.5) * 1.7, el = 0.015 + Math.pow(rr(), 0.85) * 0.42;
+      pos.push(Math.sin(th) * Math.cos(el) * 400, Math.sin(el) * 400, -Math.cos(th) * Math.cos(el) * 400);
+      ph.push(rr() * 6.283); per.push(2 + rr() * 4); sz.push(size * (0.7 + rr() * 0.6)); br.push(bright);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('aPhase', new THREE.Float32BufferAttribute(ph, 1));
+    g.setAttribute('aPeriod', new THREE.Float32BufferAttribute(per, 1));
+    g.setAttribute('aSize', new THREE.Float32BufferAttribute(sz, 1));
+    g.setAttribute('aBright', new THREE.Float32BufferAttribute(br, 1));
+    const pts = new THREE.Points(g, new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, fog: false, toneMapped: false, blending: THREE.AdditiveBlending,
+      uniforms: { uT: starT, uPR: { value: dpr } },
+      vertexShader: `attribute float aPhase; attribute float aPeriod; attribute float aSize; attribute float aBright; uniform float uT; uniform float uPR;
+        varying float vA; varying float vSpark; varying float vBright;
+        void main(){ vA = mix(0.3, 1.0, 0.5 + 0.5 * sin(uT * 6.2831 / aPeriod + aPhase)); vBright = aBright;
+          vSpark = aBright > 0.5 ? pow(max(0.0, sin(uT * 0.45 + aPhase * 3.0)), 24.0) : 0.0;
+          gl_PointSize = aSize * uPR * (1.0 + 1.8 * vSpark);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `varying float vA; varying float vSpark; varying float vBright;
+        void main(){ vec2 p = gl_PointCoord - 0.5; float d = length(p); float core = smoothstep(0.5, 0.0, d);
+          float a = vBright > 0.5 ? max(pow(core, 4.0), (smoothstep(0.05, 0.0, abs(p.x)) + smoothstep(0.05, 0.0, abs(p.y))) * smoothstep(0.5, 0.05, d) * vSpark) : pow(core, 2.2);
+          gl_FragColor = vec4(0.93, 0.95, 1.0, a * vA); }`,
+    }));
+    pts.renderOrder = -2;   // behind the clouds
+    scene.add(pts);
+  };
+  starLayer(phone ? 700 : 1500, 2.2, 0, 11);
+  starLayer(phone ? 220 : 420, 3.4, 0, 23);
+  starLayer(phone ? 18 : 30, 9, 1, 37);
+
+  // the moon: a big soft disc with a glow halo, upper left (it can wink)
+  const moonCanvas = document.createElement('canvas'); moonCanvas.width = moonCanvas.height = 512;
+  { const x = moonCanvas.getContext('2d'), c = 256, R = 62;
+    const halo = x.createRadialGradient(c, c, R * 0.9, c, c, 256);
+    halo.addColorStop(0, 'rgba(200,215,255,0.55)'); halo.addColorStop(0.25, 'rgba(160,185,255,0.16)'); halo.addColorStop(1, 'rgba(120,150,255,0)');
+    x.fillStyle = halo; x.fillRect(0, 0, 512, 512);
+    const disc = x.createRadialGradient(c - R * 0.3, c - R * 0.35, R * 0.1, c, c, R);
+    disc.addColorStop(0, '#fbf7ea'); disc.addColorStop(0.75, '#e9e3d2'); disc.addColorStop(1, '#cfc8b6');
+    x.fillStyle = disc; x.beginPath(); x.arc(c, c, R, 0, Math.PI * 2); x.fill();
+    const rm = rng(5);
+    for (let i = 0; i < 14; i++) { const a = rm() * 6.28, d = Math.sqrt(rm()) * R * 0.78, cr = 4 + rm() * 11;
+      x.fillStyle = `rgba(150,145,130,${0.12 + rm() * 0.14})`; x.beginPath(); x.arc(c + Math.cos(a) * d, c + Math.sin(a) * d, cr, 0, 6.28); x.fill(); } }
+  const moonTex = new THREE.CanvasTexture(moonCanvas); moonTex.colorSpace = THREE.SRGBColorSpace;
+  const moon = new THREE.Sprite(new THREE.SpriteMaterial({ map: moonTex, transparent: true, depthWrite: false, fog: false, toneMapped: false }));
+  moon.scale.setScalar(phone ? 150 : 130);
+  // placed by screen position (upper left, clear of the header), so it's in view on any screen shape
+  const placeMoon = () => {
+    const v = new THREE.Vector3(innerWidth < 700 ? -0.5 : -0.56, innerWidth < 700 ? 0.8 : 0.76, 0.5).unproject(camera).sub(camera.position).normalize();
+    moon.position.copy(camera.position).add(v.multiplyScalar(380));
+  };
+  camera.updateMatrixWorld(); placeMoon();
+  moon.renderOrder = -1;
+  scene.add(moon);
+  let wink = -1;
+
   // clouds: 3 layers drifting left (loops of 140 s, 90 s, 60 s), far to near
   const cloudTex = [1, 7, 13, 29, 41].map(cloudTexture);
   const layers = [
     { z: -300, y: [34, 70], w: [70, 110], n: 6, loop: 140, op: 0.85 },
     { z: -220, y: [24, 52], w: [50, 80], n: 6, loop: 90, op: 0.92 },
     { z: -150, y: [16, 36], w: [34, 56], n: 5, loop: 60, op: 0.96 },
+    { z: -330, y: [82, 104], w: [90, 140], n: 3, loop: 210, op: 0.55, thin: true },    // thin wisps across the moon
   ].map((L, li) => {
     const span = -L.z * Math.tan((FOV * Math.PI) / 360) * 2 * (innerWidth / innerHeight) * 1.5 + 160;
     const sprites = [];
     for (let i = 0; i < L.n; i++) {
       const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: cloudTex[(i + li * 2) % cloudTex.length], transparent: true, depthWrite: false, fog: false, toneMapped: false, opacity: L.op }));
       const w = L.w[0] + Math.random() * (L.w[1] - L.w[0]);
-      sp.scale.set(w, w / 2, 1);
+      sp.scale.set(w, L.thin ? w / 6 : w / 2, 1);
       sp.position.set(-span / 2 + (span * (i + Math.random() * 0.6)) / L.n, L.y[0] + Math.random() * (L.y[1] - L.y[0]), L.z + Math.random() * 20);
       scene.add(sp);
       sprites.push(sp);
@@ -237,7 +304,7 @@ export function initScene({ back, front }) {
   const count = phone ? 9000 : 36000;
   const blades = new THREE.InstancedMesh(blade, bladeMat, count);
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3(), p3 = new THREE.Vector3(), c3 = new THREE.Color();
-  const GREENS = ['#3f8f22', '#4fa22c', '#62b437', '#357d1d', '#74c247'].map((h) => new THREE.Color(h));
+  const GREENS = ['#1f5038', '#25603f', '#2d6e4b', '#18432f', '#357c58'].map((h) => new THREE.Color(h));   // night grass: dark blue-green
   for (let i = 0; i < count; i++) {
     const z = 9 - Math.pow(Math.random(), 1.4) * 34;
     const half = 5 + (10 - z) * 0.48;
@@ -255,8 +322,12 @@ export function initScene({ back, front }) {
   scene.add(blades);
 
   // light
-  scene.add(new THREE.HemisphereLight(0xd6e8ff, 0x406b2a, 1.25));
-  const sunLight = new THREE.DirectionalLight(0xfff2de, 2.7);
+  scene.add(new THREE.HemisphereLight(0x3a6872, 0x0b1712, 0.8));    // cool night sky (a little teal), dark ground
+  const sunLight = new THREE.DirectionalLight(0xcfe0f2, 1.45);        // moonlight: soft, cool, from the upper left
+  // the screens' blue glow spilling onto the grass in front of them
+  const spill = new THREE.PointLight(0x6a9bff, 4, 9, 1.6);
+  spill.position.set(0, 1.4, 4.6);
+  scene.add(spill);
   sunLight.position.copy(sunDir).multiplyScalar(30).add(new THREE.Vector3(0, 0, 2));
   sunLight.target.position.set(0, 0, 0);
   sunLight.castShadow = true;
@@ -281,6 +352,7 @@ export function initScene({ back, front }) {
 
   function placeAll() {
     camera.position.copy(BASE); camera.lookAt(LOOK); camera.updateMatrixWorld();
+    placeMoon();
     for (const f of files.values()) {
       const d = f.def, narrow = innerWidth / innerHeight < 0.8;
       const [nx, ny, depth] = narrow && d.mobile ? d.mobile : [d.nx, d.ny, d.depth];
@@ -341,6 +413,8 @@ export function initScene({ back, front }) {
     t += dt;
     const calm = reducedMotion();
     wind.value = calm ? 0 : t;
+    starT.value = t;                         // stars twinkle even with reduced motion
+    if (wink >= 0) { wink += dt; const k = wink < 0.35 ? Math.abs(Math.sin((wink / 0.35) * Math.PI)) : 0; moon.scale.y = moon.scale.x * (1 - 0.85 * k); if (wink >= 0.35) wink = -1; }
 
     // mouse parallax: the camera drifts a little; near files shift more than far ones
     mouse.x += (mouse.tx - mouse.x) * Math.min(1, dt * 3);
@@ -378,7 +452,7 @@ export function initScene({ back, front }) {
         if (a === 'tray') { const k = Math.max(0, Math.sin(t * 0.9 + f.phase)); p.position.z = k * 9 * VOX; p.position.y = -k * 1.5 * VOX; }
         else if (a === 'flash') p.material.emissive.setHex(0xffffff), (p.material.emissiveIntensity = (Math.sin(t * 1.6 + f.phase) > 0.97 ? 2.5 : 0) + f.hover * 0.28);
         else if (a === 'lid') { p.rotation.z = Math.sin(t * 7) * 0.08 * Math.max(0, Math.sin(t * 0.7 + f.phase) - 0.6) * 2.5; p.position.y = Math.abs(p.rotation.z) * 0.4; }
-        else if (a === 'screen') { p.material.emissive.setHex(0x3d7bff); p.material.emissiveIntensity = 0.35 + (Math.random() < 0.06 ? 0.5 : 0) + f.hover * 0.2; }
+        else if (a === 'screen') { p.material.emissive.setHex(0x3d7bff); p.material.emissiveIntensity = 0.9 + (Math.random() < 0.06 ? 0.5 : 0) + f.hover * 0.3; }
         else if (a === 'spin') p.rotation.z -= dt * 0.8;
       }
       // the soft contact shadow on the grass grows/shrinks with the bob
@@ -474,6 +548,9 @@ export function initScene({ back, front }) {
   return {
     setFiles, screenOf, zoomIn, zoomOut, hill,
     hover(id, on) { const f = files.get(id); if (f) f.hoverT = on; },
+    moonWink() { wink = 0; },
+    /** Where the moon is on screen (for the sky events). */
+    moonOnScreen() { const v = moon.position.clone().project(camera); return { x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * innerHeight }; },
     select(id) { const f = files.get(id); if (f) f.sel = 0.1; },
     onFrame(fn) { listeners.add(fn); },
     ids: () => [...files.keys()],

@@ -8,8 +8,8 @@ import { posterFor } from './posters.js';
 import { cursors } from './pixelart.js';
 import { open as openWin, focus as focusWin, makeDraggable } from './windows.js';
 import { typewrite } from './typing.js';
-import { initQuotes } from './quotes.js';
 import { mountScreenRunners } from './runners.js';
+import { typeOn } from './typewriter.js';
 import { initLookbook } from './lookbook.js';
 import { initVault } from './vault.js';
 
@@ -69,19 +69,19 @@ export function initPages({ site, videos, frames }, { player, cds }) {
   const pool = frames.filter((f) => f.image && f.video);
   for (let i = 0; shots.length < 3 && i < pool.length; i += Math.max(1, Math.floor(pool.length / 3))) shots.push({ src: pool[i].image, cap: `[ ${pool[i].caption} ]`, video: pool[i].video });
   // [left, top, width, tilt, caption dx, caption dy]
-  const PH = [['52vw', '27svh', 280, 6, 150, 200], ['67vw', '47svh', 290, -5, 20, 226], ['4vw', '65svh', 210, -9, 120, -34]];
+  const PH = [['56vw', '24svh', 270, 6, 150, 196], ['71vw', '50svh', 280, -5, 20, 218], ['3vw', '70svh', 200, -9, 120, -34]];
   photos.innerHTML = shots.slice(0, 3).map((ph, i) => {
     const [x, y, w, r, cx, cy] = PH[i];
     return clipHTML({ id: ph.video || '', x, y, w, r }) + (ph.cap ? `<p class="tbox" style="left:calc(${x} + ${cx}px);top:calc(${y} + ${cy}px);max-width:200px">${esc(ph.cap)}</p>` : '');
   }).join('');
   photos.querySelectorAll('.clip').forEach((el, i) => { el.querySelector('img').src = shots[i].src; if (!el.dataset.id) el.tabIndex = -1; });
   playFrom(photos, videos);
-  const STICKY = [['#fff27a', '1vw', '12svh', -6], ['#ffb3c7', '43vw', '73svh', 5], ['#a9e4ff', '29vw', '75svh', 4], ['#b8f5a6', '2vw', '46svh', -3]];
+  const STICKY = [['#fff27a', '0.5vw', '9svh', -6], ['#ffb3c7', '47vw', '77svh', 5], ['#a9e4ff', '31vw', '79svh', 4], ['#b8f5a6', '0.5vw', '50svh', -3]];
   $('[data-stickies]').innerHTML = (a.stickies || []).map((t, i) => {
     const [c, x, y, r] = STICKY[i % STICKY.length];
-    return `<p class="sticky" style="--c:${c};left:${x};top:${y};--r:${r}deg">${esc(t)}</p>`;
+    return `<p class="sticky" style="--c:${c};left:${x};top:${y};--r:${r}deg"><span>${esc(t)}</span></p>`;   // one inner span: the note is a grid, its letters mustn't be grid cells
   }).join('');
-  let typed = false;
+  let typed = false, nameTyped = false;
 
   /* ---------- contact ---------- */
   const email = site.contact?.email || '';
@@ -97,14 +97,18 @@ export function initPages({ site, videos, frames }, { player, cds }) {
   });
   cancel.addEventListener('click', () => document.querySelector('[data-back]')?.click());
 
-  /* ---------- quotes ---------- */
-  const enterQuotes = initQuotes(site);
 
   /* ---------- page entrances ---------- */
   async function enter(page) {
     const el = $(`.page[data-page="${page}"]`);
     document.documentElement.dataset.page = page;
     if (page === 'home') cds?.run();
+    if (page === 'home' && !nameTyped) {   // the name types itself out once, then the tagline under it
+      nameTyped = true;
+      const sub = $('.pc__sub');
+      sub.style.visibility = 'hidden';
+      typeOn($('.pc__word'), { speed: 95 }).then(() => { const t = typeOn(sub, { speed: 38 }); sub.style.visibility = ''; return t; });
+    }
     if (page === 'lookbook') lookbook.start(); else lookbook.stop();
     if (page === 'vault') vault.enter(); else vault.leave();
     // windows on other pages close again, so they zoom open next time
@@ -114,7 +118,6 @@ export function initPages({ site, videos, frames }, { player, cds }) {
     $$('.clip', el).forEach((c, i) => c.animate([{ scale: '1.05', translate: '0 -16px', opacity: 0 }, { scale: '1', translate: '0 0', opacity: 1 }], { duration: calm ? 1 : 220, delay: calm ? 0 : 420 + i * 80, easing: 'cubic-bezier(.3,1.4,.55,1)', fill: 'backwards' }));
     $$('.tbox', el).forEach((t, i) => t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: calm ? 1 : 160, delay: calm ? 0 : 520 + i * 70, easing: 'steps(3, end)', fill: 'backwards' }));
     $$('.sticky', el).forEach((s, i) => s.animate([{ transform: 'perspective(500px) rotateX(-85deg)', opacity: 0 }, { transform: 'perspective(500px) rotateX(16deg)', opacity: 1, offset: 0.6 }, { transform: 'none', opacity: 1 }], { duration: calm ? 1 : 520, delay: calm ? 0 : 900 + i * 140, easing: 'steps(6, end)', fill: 'backwards' }));
-    enterQuotes(el);
     const wins = $$('.win[data-win]', el);
     if (wins.length) {
       wins.forEach((w) => w.classList.add('is-closed'));

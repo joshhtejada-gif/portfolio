@@ -13,7 +13,7 @@ const FILE_OF = { lookbook: 'lookbook', about: 'about', vault: 'vault', contact:
 export function initRouter({ scene, files, site, enter }) {
   const head = $('.tpl-head');
   const flick = $('.flick'), line = $('.flick__line');
-  let current = null, busy = false;
+  let current = null, busy = false, pending = null;
   const pageEl = (p) => $(`.page[data-page="${p}"]`);
   const fromHash = () => { const h = location.hash.slice(1); return PAGES.includes(h) ? h : 'home'; };
 
@@ -59,9 +59,12 @@ export function initRouter({ scene, files, site, enter }) {
   }
 
   async function go(next, { file, push = true } = {}) {
-    if (busy || next === current || !PAGES.includes(next)) return;
+    if (!PAGES.includes(next)) return;
+    if (busy) { pending = { next, file, push }; return; }   // mid-transition: go there as soon as this one lands
+    if (next === current) return;
     busy = true;
     try { await travel(next, { file, push }); } catch (e) { console.warn('[router]', e); show(next); } finally { busy = false; }
+    if (pending) { const p = pending; pending = null; go(p.next, { file: p.file, push: p.push }); }
   }
   async function travel(next, { file, push }) {
     const prev = current;
